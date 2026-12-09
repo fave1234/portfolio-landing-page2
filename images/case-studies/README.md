@@ -89,7 +89,59 @@ open in a new tab. To point them elsewhere, update the `href` on
 `work/frootify-ramadan/index.html`. Keep `target="_blank"` and
 `rel="noopener noreferrer"`.
 
+## JustPrints AI Workflow — `/work/justprints-ai-workflow/`
+
+This page uses a **4-asset gallery** plus bespoke media for the pipeline
+sections. All nine current files are generated stand-ins, so swap them the same
+way: keep the filename and nothing else needs to change.
+
+### Asset gallery — 4 slots
+
+| # | Slot | Current file | Class | Desktop span | Ratio |
+|---|------|--------------|-------|--------------|-------|
+| 01 | Hardcover spread | `justprints-asset-spread.jpg` | `.a-wide` | 12 / 12 | 16:9 |
+| 02 | Foil stamping macro | `justprints-asset-foil.jpg` | `.a-square` | 6 / 12 | 1:1 |
+| 03 | Book stack | **not yet generated** | `.a-square` | 6 / 12 | 1:1 |
+| 04 | Campaign banner | **not yet generated** | `.a-wide` | 12 / 12 | 16:9 |
+
+Slots 03 and 04 currently render the `.slot-ph` placeholder block. To fill them,
+drop in `justprints-asset-stack.jpg` and `justprints-asset-banner.jpg`, then
+replace each `<div class="slot-ph">…</div>` with:
+
+```html
+<img src="../../images/case-studies/justprints-asset-stack.jpg" alt="…" loading="lazy">
+```
+
+### Bespoke media (outside the gallery)
+
+| Location | Current file | Ratio | Notes |
+|----------|--------------|-------|-------|
+| Hero (`header.cs-hero`) | `justprints-hero-book.jpg` | 16:9 | also the homepage card 03 thumbnail |
+| Workflow demo (`#demo`) | `justprints-workflow-demo.jpg` | 16:9 | replace with a real Cap `.webm`/`.gif` when recorded — see note below |
+| Step 01 card | `justprints-step-01-geometry.jpg` | 4:3 | |
+| Step 02 card | `justprints-step-02-inpaint.jpg` | 4:3 | |
+| Step 03 card | `justprints-step-03-grade.jpg` | 4:3 | |
+| Comparison — before | `justprints-compare-before.jpg` | 16:9 | left layer |
+| Comparison — after | `justprints-compare-after.jpg` | 16:9 | right layer, clipped by `--pos` |
+
+**Workflow demo video:** the spec calls for a looping muted Cap screencast. The
+current slot is a still image with a "Screen Recording · Cap" chrome pill. To
+upgrade to video, replace the `<img>` inside `.demo-media` with:
+
+```html
+<video autoplay loop muted playsinline poster="../../images/case-studies/justprints-workflow-demo.jpg">
+  <source src="../../images/case-studies/justprints-workflow-demo.webm" type="video/webm">
+</video>
+```
+
+and add `.demo-media video{width:100%;height:100%;object-fit:cover;display:block;}`.
+
+**Before/after slider:** images must be the **same dimensions** so the two layers
+line up. The `.compare` element is driven by a `--pos` custom property; crop or
+re-export both at 16:9.
+
 ## Homepage card
 
 `index.html` → `.cs-grid`. Card 01 uses `jannas-hero.jpg`, card 02 uses
-`frootify-hero-desktop.jpg`. Swap those `<img src>` values if you change either hero.
+`frootify-hero-desktop.jpg` and card 03 uses `justprints-hero-book.jpg`. Swap
+those `<img src>` values if you change any hero.
