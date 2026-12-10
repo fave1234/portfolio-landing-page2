@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Channel Brand Ecosystem — Case Study | Favour Onasanya TL</title>
+<meta name="description" content="Case study: translating brand guidelines into a living digital ecosystem — content design systems, responsive channel touchpoints, short-form video identity and email architecture.">
+<meta property="og:title" content="Multi-Channel Brand Ecosystem — Digital Experience">
+<meta property="og:description" content="Turning brand guidelines into a living digital ecosystem — modular social systems, video packaging and cross-platform touchpoints.">
+<meta property="og:type" content="article">
+<link rel="icon" type="image/jpeg" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/case-study-chrome.css">
+<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+<style>
+
+
+:root{
+  --bg:#0a0a0a;--bg-1:#111;--bg-2:#181818;--bg-card:#131313;
+  --ink:#fff;--ink-soft:rgba(255,255,255,.56);--ink-mute:rgba(255,255,255,.24);
+  --line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.04);
+  /* case study brand accents */
+  --ec-cyan:#38BDF8;--ec-teal:#2DD4BF;
+  --ec-violet:#8B7BF0;--ec-ink:#F1F5F9;
+  --max:1180px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::selection{background:#fff;color:#000;}
+img{max-width:100%;}
+.wrap{position:relative;z-index:2;}
+
+/* ── TOP BAR ─────────────────────────────── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 clamp(20px,5vw,56px);height:64px;
+  background:rgba(10,10,10,.78);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-left{display:flex;align-items:center;gap:14px;min-width:0;}
+.topbar-logo{
+  display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;white-space:nowrap;
+}
+.topbar-logo span.dot{width:6px;height:6px;border-radius:50%;background:#22c55e;flex-shrink:0;}
+.topbar-sep{width:1px;height:18px;background:var(--line);flex-shrink:0;}
+.topbar-case{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.topbar-back{
+  display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;
+  color:var(--ink-soft);text-decoration:none;
+  border:1px solid var(--line);border-radius:999px;padding:9px 16px;
+  transition:all .3s;background:var(--glass);
+}
+.topbar-back:hover{color:var(--ink);border-color:rgba(255,255,255,.28);}
+.topbar-back svg{width:13px;height:13px;}
+
+/* ── READING PROGRESS ────────────────────── */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:120;background:#fff;transition:width .1s linear;}
+
+/* ── HERO ────────────────────────────────── */
+/* top offset now owned by .cs-backbar above the hero */
+.cs-hero{padding:clamp(18px,2.6vw,26px) clamp(20px,5vw,56px) 0;}
+.cs-hero-inner{max-width:var(--max);margin:0 auto;}
+.cs-eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-soft);
+  border:1px solid var(--line);border-radius:999px;padding:7px 15px;
+  background:var(--glass);margin-bottom:clamp(18px,3vw,26px);
+}
+.cs-eyebrow .pill-dot{width:6px;height:6px;border-radius:50%;background:var(--ec-cyan);flex-shrink:0;}
+.cs-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;
+  font-size:clamp(2.75rem,8.4vw,6.2rem);line-height:.94;letter-spacing:-.05em;
+  margin-bottom:clamp(22px,3.5vw,32px);text-wrap:balance;
+}
+.cs-title em{display:block;font-family:'Fraunces',serif;font-style:italic;font-weight:400;letter-spacing:-.025em;color:rgba(255,255,255,.58);}
+.cs-lede{
+  font-family:'Fraunces',serif;font-weight:400;
+  font-size:clamp(1.15rem,2.3vw,1.6rem);line-height:1.5;letter-spacing:-.01em;
+  color:rgba(255,255,255,.82);max-width:52ch;margin-bottom:clamp(22px,2.6vw,30px);
+}
+.cs-facts{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  /* now the last block before the hero image, so it owns the gap to it */
+  margin-bottom:clamp(30px,4vw,44px);
+}
+.cs-fact{padding:22px 26px 22px 0;border-right:1px solid var(--line);}
+.cs-fact:last-child{border-right:none;}
+.cs-fact:not(:first-child){padding-left:26px;}
+.cs-fact dt{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-mute);margin-bottom:10px;
+}
+.cs-fact dd{font-size:14px;line-height:1.7;color:rgba(255,255,255,.85);}
+
+/* HERO MEDIA */
+.cs-hero-media{
+  max-width:var(--max);margin:0 auto;
+  aspect-ratio:16/9;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);background:var(--bg-2);
+  position:relative;
+}
+.cs-hero-media img{width:100%;height:100%;object-fit:cover;display:block;}
+.slot-ph{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  text-align:center;padding:28px;
+  background:
+    radial-gradient(120% 120% at 12% 0%,rgba(31,164,99,.18),transparent 55%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 1px,transparent 1px 14px),
+    var(--bg-2);
+}
+.slot-ph svg{width:28px;height:28px;color:rgba(255,255,255,.32);}
+.slot-ph-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(255,255,255,.4);line-height:1.9;
+}
+.slot-ph-label b{display:block;font-weight:500;color:rgba(255,255,255,.62);letter-spacing:.1em;text-transform:none;}
+
+/* ── SECTION SHELL ───────────────────────── */
+.sec{
+  max-width:var(--max);margin:0 auto;
+  padding:clamp(56px,9vw,110px) clamp(20px,5vw,56px) 0;
+  display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);
+  gap:clamp(24px,5vw,72px);
+  scroll-margin-top:80px;
+}
+.sec-head{position:sticky;top:96px;align-self:start;}
+.sec-num{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.2em;
+  color:var(--ink-mute);display:block;margin-bottom:14px;
+}
+.sec-head h2{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.05;letter-spacing:-.035em;
+}
+.sec-head h2 em{
+  display:block;
+  font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+  font-size:1.04em;letter-spacing:-.02em;color:rgba(255,255,255,.46);
+  margin-top:.06em;
+}
+.sec-body{min-width:0;}
+.sec-body > p{
+  font-size:clamp(.95rem,1.15vw,1.05rem);line-height:1.85;
+  color:rgba(255,255,255,.72);margin-bottom:22px;max-width:68ch;
+}
+.sec-body > p:last-child{margin-bottom:0;}
+.sec-body strong{color:var(--ink);font-weight:600;}
+
+/* bullet list */
+.point-list{list-style:none;display:flex;flex-direction:column;gap:2px;margin-top:6px;}
+.point-list li{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;
+  padding:20px 0;border-bottom:1px solid var(--line);
+}
+.point-list li:first-child{border-top:1px solid var(--line);}
+.point-list .bullet{
+  width:6px;height:6px;border-radius:50%;background:var(--ec-cyan);
+  margin-top:9px;flex-shrink:0;
+}
+.point-list .pt{font-size:15px;line-height:1.75;color:rgba(255,255,255,.72);}
+.point-list .pt b{display:block;color:var(--ink);font-weight:600;margin-bottom:3px;letter-spacing:-.01em;}
+
+/* ── RESULTS ─────────────────────────────── */
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px;}
+.result-grid--flush{margin-top:0;}
+.result-item{
+  border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  background:var(--bg-card);display:flex;align-items:flex-start;gap:12px;
+}
+.result-item svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:#22c55e;}
+.result-item span{font-size:13px;line-height:1.6;color:rgba(255,255,255,.82);}
+
+/* ── NEXT / CTA ──────────────────────────── */
+.cs-next{
+  max-width:var(--max);margin:clamp(64px,10vw,120px) auto 0;
+  padding:0 clamp(20px,5vw,56px);
+}
+.cs-next-inner{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:clamp(40px,6vw,64px) 0;
+  display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;
+}
+.cs-next h2{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:clamp(1.5rem,3.4vw,2.4rem);letter-spacing:-.035em;line-height:1.1;
+}
+.cs-next h2 em{display:inline;font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:rgba(255,255,255,.5);}
+.cs-next p{font-size:14px;color:var(--ink-soft);line-height:1.7;margin-top:10px;max-width:46ch;}
+.cs-next-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.cs-next-inner--flush{border-top:none;padding-top:clamp(28px,4vw,40px);}
+.btn-solid{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:13.5px;font-weight:600;color:#000;background:#fff;
+  border-radius:999px;padding:14px 26px;text-decoration:none;transition:all .25s;
+}
+.btn-solid:hover{background:rgba(255,255,255,.85);transform:translateY(-2px);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:13.5px;font-weight:600;color:var(--ink);
+  border:1px solid rgba(255,255,255,.16);border-radius:999px;
+  padding:14px 26px;text-decoration:none;transition:all .25s;background:var(--bg-2);
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,.35);transform:translateY(-2px);}
+
+/* ── FOOTER ──────────────────────────────── */
+.cs-footer{
+  max-width:var(--max);margin:0 auto;padding:clamp(40px,6vw,56px) clamp(20px,5vw,56px) 56px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--ink-mute);
+}
+.cs-footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .3s,border-color .3s;}
+.cs-footer a:hover{color:var(--ink);border-color:rgba(255,255,255,.4);}
+.cs-footer-links{display:flex;gap:22px;flex-wrap:wrap;}
+
+/* ── REVEAL ──────────────────────────────── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;}}
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media(max-width:1024px){
+  /* gallery: soften the asymmetry so tall tiles don't crowd */
+}
+@media(max-width:820px){
+  /* gallery: 2-up asymmetric block, full-bleed retained */
+  .cs-gallery{grid-template-columns:repeat(6,minmax(0,1fr));}
+  .g-cap{left:10px;bottom:10px;font-size:8.5px;padding:5px 10px;letter-spacing:.08em;}
+  .g-num{top:9px;right:9px;font-size:8px;padding:3px 8px;}
+  .sec{grid-template-columns:1fr;gap:26px;}
+  .sec-head{position:static;}
+  .cs-facts{grid-template-columns:1fr;}
+  .cs-fact{border-right:none;border-bottom:1px solid var(--line);padding:18px 0 !important;}
+  .cs-fact:last-child{border-bottom:none;}
+  .cs-hero-media{aspect-ratio:4/3;border-radius:16px;}
+  .topbar-case{display:none;}
+  .topbar-sep{display:none;}
+}
+@media(max-width:600px){
+  /* gallery: single column, still edge-to-edge */
+  .cs-gallery{grid-template-columns:1fr;gap:12px;}
+  }
+  .g-item{border-radius:10px;}
+  .g-cap{font-size:8.5px;}
+  .result-grid,.step-grid,.badge-row{grid-template-columns:1fr;}
+  .cs-next-actions{width:100%;}
+  .btn-solid,.btn-ghost{flex:1;justify-content:center;}
+  .cs-title{font-size:clamp(2.7rem,13vw,4rem);}
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   DIGITAL-BRAND-ECOSYSTEM — page-specific components
+   Built on the shared case-study system above.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── HERO ACTIONS ────────────────────────────────────────────── */
+.hero-actions{
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+  margin-bottom:clamp(26px,3.5vw,38px);
+}
+.hero-actions .btn-solid,
+.hero-actions .btn-ghost{
+  min-height:46px;padding-top:0;padding-bottom:0;
+  white-space:nowrap;line-height:1;
+}
+
+/* ── HERO PREVIEW FRAME ──────────────────────────────────────── */
+.hero-fig{margin:0;}
+.hero-fig .cs-hero-media{margin-top:0;}
+.hero-fig .fig-cap{
+  max-width:var(--max);margin:14px auto 0;
+  padding:0 clamp(20px,5vw,56px);
+}
+
+/* shared figure caption under a full-width frame */
+.fig-cap{
+  margin-top:14px;font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-mute);line-height:1.7;
+}
+.fig-cap b{color:var(--ink-soft);font-weight:500;}
+
+/* ── CONTENT PILLAR STRIP (§01) ──────────────────────────────── */
+.pillar-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;margin-top:26px;
+}
+.pillar-pill{
+  border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;background:var(--bg-card);
+  transition:border-color .3s,background .3s;
+}
+.pillar-pill:hover{border-color:rgba(56,189,248,.4);background:#161616;}
+.pillar-pill .pp-num{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;
+  color:var(--ec-cyan);display:block;margin-bottom:8px;
+}
+.pillar-pill .pp-name{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;
+  font-size:12.5px;letter-spacing:-.01em;color:rgba(255,255,255,.86);
+}
+
+/* wide media block used inside .sec bodies */
+.media-block{
+  margin-top:26px;border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;background:var(--bg-2);position:relative;
+}
+.media-block img{width:100%;height:auto;display:block;}
+.media-block--16x9 img{aspect-ratio:16/9;object-fit:cover;}
+
+/* ── §02 · CHANNEL TOUCHPOINT CARDS ──────────────────────────── */
+.asset-cards{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;margin-top:6px;
+}
+.asset-card{
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:var(--bg-card);display:flex;flex-direction:column;
+  transition:border-color .3s,transform .3s;
+}
+.asset-card:hover{border-color:rgba(255,255,255,.22);transform:translateY(-3px);}
+.asset-card .ac-media{
+  position:relative;overflow:hidden;background:var(--bg-2);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.asset-card .ac-media img{width:100%;height:100%;object-fit:cover;display:block;}
+.asset-card--wide .ac-media img{aspect-ratio:16/9;}
+.asset-card--square .ac-media img{aspect-ratio:1/1;}
+.asset-card .ac-body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1;}
+.ac-num{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ec-cyan);margin-bottom:9px;display:block;
+}
+.ac-body h3{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;
+  font-size:15px;letter-spacing:-.02em;line-height:1.3;margin-bottom:7px;
+}
+.ac-body p{font-size:12.5px;line-height:1.7;color:var(--ink-soft);}
+
+/* ── §03 · VIDEO GRID (9:16) ─────────────────────────────────── */
+.video-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;margin-top:6px;
+}
+.video-card{
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:var(--bg-2);position:relative;
+  transition:border-color .3s,transform .3s;
+}
+.video-card:hover{border-color:rgba(255,255,255,.22);transform:translateY(-3px);}
+.video-card .vc-media{position:relative;overflow:hidden;}
+.video-card .vc-media img{
+  width:100%;aspect-ratio:9/16;object-fit:cover;display:block;
+}
+/* platform safe-zone guides, drawn over the still */
+.video-card .safe-top,
+.video-card .safe-bot{
+  position:absolute;left:0;right:0;z-index:2;pointer-events:none;
+  border-bottom:1px dashed rgba(255,255,255,.22);
+}
+.video-card .safe-top{top:0;height:14%;}
+.video-card .safe-bot{bottom:0;height:20%;border-bottom:none;border-top:1px dashed rgba(255,255,255,.22);}
+.video-card .vc-tag{
+  position:absolute;top:12px;left:12px;z-index:3;
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.8);
+  background:rgba(0,0,0,.55);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;
+}
+.video-grid + .video-note{
+  margin-top:16px;font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-mute);line-height:1.7;
+}
+
+/* ── §04 · EXTENDED TOUCHPOINTS (2-up) ───────────────────────── */
+.ext-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;margin-top:6px;
+}
+.ext-card{
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:var(--bg-card);display:flex;flex-direction:column;
+}
+.ext-card .ex-media{overflow:hidden;background:var(--bg-2);}
+.ext-card .ex-media img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;display:block;
+}
+.ext-card .ex-media .slot-ph{aspect-ratio:4/5;position:relative;inset:auto;}
+.ext-card .ex-body{padding:18px 20px 22px;}
+.ext-card .ex-body h3{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;
+  font-size:15px;letter-spacing:-.02em;margin-bottom:7px;
+}
+.ext-card .ex-body p{font-size:12.5px;line-height:1.7;color:var(--ink-soft);}
+
+/* ── CLOSING CTA BANNER ──────────────────────────────────────── */
+.closing-cta{
+  max-width:var(--max);margin:clamp(64px,10vw,120px) auto 0;
+  padding:0 clamp(20px,5vw,56px);
+}
+.closing-inner{
+  border:1px solid var(--line);border-radius:20px;
+  padding:clamp(32px,4.6vw,52px);
+  background:
+    radial-gradient(90% 140% at 88% 0%,rgba(56,189,248,.10),transparent 60%),
+    radial-gradient(80% 120% at 0% 100%,rgba(139,123,240,.09),transparent 60%),
+    var(--bg-card);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:32px;flex-wrap:wrap;
+}
+.closing-inner h2{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:-.035em;line-height:1.1;
+}
+.closing-inner h2 em{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+  color:rgba(255,255,255,.5);
+}
+.closing-inner p{
+  font-size:14px;color:var(--ink-soft);line-height:1.7;
+  margin-top:10px;max-width:48ch;
+}
+.closing-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+
+/* back-link under the CTA */
+.return-link{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:clamp(20px,2.6vw,28px);
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);text-decoration:none;
+  border-bottom:1px solid var(--line);padding-bottom:3px;
+  transition:color .3s,border-color .3s;
+}
+.return-link:hover{color:var(--ink);border-color:rgba(255,255,255,.4);}
+.return-link svg{width:12px;height:12px;}
+
+/* ── FLOATING BOOK A CALL ────────────────────────────────────── */
+.book-fab{
+  position:fixed;bottom:26px;right:26px;z-index:90;
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;
+  color:#000;background:#fff;border:none;border-radius:999px;
+  padding:14px 22px;cursor:pointer;
+  box-shadow:0 10px 34px rgba(0,0,0,.55);
+  transition:transform .25s,background .25s,box-shadow .25s;
+}
+.book-fab:hover{background:rgba(255,255,255,.88);transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.62);}
+.book-fab:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.book-fab svg{width:15px;height:15px;flex-shrink:0;}
+
+/* ── PAGE-SPECIFIC RESPONSIVE ────────────────────────────────── */
+@media(max-width:1024px){
+  .pillar-strip{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:820px){
+  .asset-cards{grid-template-columns:1fr;}
+  .ext-grid{grid-template-columns:1fr;}
+  .video-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .closing-inner{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:600px){
+  .hero-actions{width:100%;}
+  .hero-actions .btn-solid,
+  .hero-actions .btn-ghost{flex:1 1 100%;justify-content:center;}
+  .pillar-strip{grid-template-columns:1fr;}
+  .video-grid{grid-template-columns:1fr;gap:14px;}
+  .video-card .vc-media img{aspect-ratio:4/5;}
+  .ext-card .ex-media img{aspect-ratio:4/5;}
+  .closing-actions{width:100%;}
+  .closing-actions .btn-solid,
+  .closing-actions .btn-ghost{flex:1 1 100%;justify-content:center;}
+  .book-fab{bottom:16px;right:16px;padding:12px 18px;font-size:12.5px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .asset-card,.video-card,.book-fab,.pillar-pill{transition:none;}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div class="wrap">
+
+  <!-- ══ BACK PILL (shared component: css/case-study-chrome.css) ══ -->
+  <div class="cs-backbar">
+    <a class="cs-back-pill" href="../../index.html#work" id="csBack" data-fallback="../../index.html#work">
+      <svg class="cs-back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+      </svg>
+      <span class="cs-back-text">Back</span>
+      <span class="cs-back-avatar" aria-hidden="true">
+        <img src="../../images/favour-photo.jpg" alt="">
+        <svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/>
+        </svg>
+      </span>
+    </a>
+  </div>
+
+  <!-- TOP BAR -->
+  <nav class="topbar">
+    <div class="topbar-left">
+      <a class="topbar-logo" href="../../index.html"><span class="dot"></span>Favour Onasanya TL</a>
+      <span class="topbar-sep"></span>
+      <span class="topbar-case">Case Study 04 — Brand Ecosystem</span>
+    </div>
+    <a class="topbar-back" href="../../index.html#work">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      ALL WORK
+    </a>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <header class="cs-hero">
+    <div class="cs-hero-inner">
+      <span class="cs-eyebrow"><span class="pill-dot"></span>Brand System · Digital Experience · 2026</span>
+      <h1 class="cs-title">Turning brand guidelines into a <em>living digital ecosystem.</em></h1>
+      <p class="cs-lede">A comprehensive digital experience framework — translating monthly content strategy into modular social systems, video packaging, and cross-platform touchpoints.</p>
+
+      <div class="hero-actions">
+        <a class="btn-solid" href="#touchpoints">View Template Architecture</a>
+        <a class="btn-ghost" href="#assets">Explore Full Asset Suite</a>
+      </div>
+
+      <dl class="cs-facts">
+        <div class="cs-fact">
+          <dt>Role</dt>
+          <dd>Digital Brand Designer &amp; Art Director</dd>
+        </div>
+        <div class="cs-fact">
+          <dt>Channels</dt>
+          <dd>Instagram · LinkedIn · YouTube · TikTok · Email</dd>
+        </div>
+        <div class="cs-fact">
+          <dt>Deliverables</dt>
+          <dd>Content Design System, Video Identity, Channel Touchpoints</dd>
+        </div>
+      </dl>
+
+    </div>
+
+    <!-- MULTI-DEVICE PREVIEW -->
+    <figure class="hero-fig">
+      <div class="cs-hero-media">
+        <img src="../../images/case-studies/ecosystem-hero-devices.jpg" alt="Floating multi-device composition — phone showing a social feed, tablet showing a profile banner and desktop showing the site masthead" fetchpriority="high">
+      </div>
+      <figcaption class="fig-cap"><b>FIG 1.0</b> — Unified cross-channel visual consistency anchored by a clear brand hierarchy.</figcaption>
+    </figure>
+  </header>
+
+  <!-- ══ 01 · CONTENT ARCHITECTURE ══ -->
+  <section class="sec" id="strategy">
+    <div class="sec-head reveal">
+      <span class="sec-num">01 — CONTENT ARCHITECTURE</span>
+      <h2>From content strategy to <em>visual rhythm.</em></h2>
+    </div>
+    <div class="sec-body reveal">
+      <p>A brand's digital presence fails when designs are created in isolation. To create an authentic digital experience, I aligned the visual framework directly with the client's monthly content pillars.</p>
+      <p>By standardising templates across Education, Social Proof, Product Announcements and Community Engagement, the client can deploy daily content seamlessly while maintaining <strong>100% brand integrity</strong>.</p>
+
+      <div class="pillar-strip">
+        <div class="pillar-pill"><span class="pp-num">Pillar 01</span><span class="pp-name">Education</span></div>
+        <div class="pillar-pill"><span class="pp-num">Pillar 02</span><span class="pp-name">Social Proof</span></div>
+        <div class="pillar-pill"><span class="pp-num">Pillar 03</span><span class="pp-name">Product</span></div>
+        <div class="pillar-pill"><span class="pp-num">Pillar 04</span><span class="pp-name">Community</span></div>
+      </div>
+
+      <figure class="media-block media-block--16x9">
+        <img src="../../images/case-studies/ecosystem-content-pillars.jpg" alt="Diagram mapping four content pillars to their corresponding social post templates" loading="lazy">
+      </figure>
+      <p class="fig-cap">Pillar definitions mapped directly to their layout templates.</p>
+    </div>
+  </section>
+
+  <!-- ══ 02 · CHANNEL TOUCHPOINTS ══ -->
+  <section class="sec" id="touchpoints">
+    <div class="sec-head reveal">
+      <span class="sec-num">02 — CHANNEL TOUCHPOINTS</span>
+      <h2>Consistent identity at <em>every resolution.</em></h2>
+    </div>
+    <div class="sec-body reveal">
+      <div class="asset-cards">
+
+        <article class="asset-card asset-card--wide">
+          <div class="ac-media">
+            <img src="../../images/case-studies/ecosystem-banners.jpg" alt="Responsive social banner suite across four platform aspect ratios with safe-zone guides" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <span class="ac-num">Asset 01</span>
+            <h3>Profiles &amp; Responsive Banners</h3>
+            <p>One banner system adapted to LinkedIn, X, YouTube and Facebook — each laid out inside its own desktop and mobile safe zones.</p>
+          </div>
+        </article>
+
+        <article class="asset-card asset-card--square">
+          <div class="ac-media">
+            <img src="../../images/case-studies/ecosystem-highlights.jpg" alt="Five circular story highlight covers with custom vector glyphs" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <span class="ac-num">Asset 02</span>
+            <h3>Highlight &amp; Icon System</h3>
+            <p>A custom vector glyph set giving every Instagram story highlight a consistent, ownable silhouette.</p>
+          </div>
+        </article>
+
+        <article class="asset-card asset-card--wide">
+          <div class="ac-media">
+            <img src="../../images/case-studies/ecosystem-carousel.jpg" alt="Five-panel seamless carousel panorama with a continuous gradient ribbon" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <span class="ac-num">Asset 03</span>
+            <h3>Carousel Architecture</h3>
+            <p>A five-slide swipe-through framework where each panel is composed to continue the one before it.</p>
+          </div>
+        </article>
+
+        <article class="asset-card asset-card--square">
+          <div class="ac-media">
+            <img src="../../images/case-studies/ecosystem-quote.jpg" alt="Minimal square quotation graphic with editorial typography layout" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <span class="ac-num">Asset 04</span>
+            <h3>Quote &amp; Proof Templates</h3>
+            <p>Micro-templates for quotations and testimonials — brand typography carrying the weight, nothing else.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 03 · VIDEO & MOTION ══ -->
+  <section class="sec" id="video">
+    <div class="sec-head reveal">
+      <span class="sec-num">03 — SHORT-FORM VIDEO</span>
+      <h2>Built for the <em>feed scroll.</em></h2>
+    </div>
+    <div class="sec-body reveal">
+      <div class="video-grid">
+
+        <article class="video-card">
+          <div class="vc-media">
+            <img src="../../images/case-studies/ecosystem-video-cover.jpg" alt="High-impact vertical Reel and TikTok cover with layered geometric typography" loading="lazy">
+            <span class="vc-tag">Reels · TikTok</span>
+            <span class="safe-top"></span><span class="safe-bot"></span>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="vc-media">
+            <img src="../../images/case-studies/ecosystem-video-lowerthird.jpg" alt="Video frame showing the lower-third and title card branding system" loading="lazy">
+            <span class="vc-tag">Lower Third</span>
+            <span class="safe-top"></span><span class="safe-bot"></span>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="vc-media">
+            <img src="../../images/case-studies/ecosystem-video-shorts.jpg" alt="YouTube Shorts cover and thumbnail variant with a centred play glyph" loading="lazy">
+            <span class="vc-tag">Shorts</span>
+            <span class="safe-top"></span><span class="safe-bot"></span>
+          </div>
+        </article>
+
+      </div>
+      <p class="video-note">Engineered with safe-zone compliance for TikTok, Reels and YouTube Shorts UI overlays.</p>
+    </div>
+  </section>
+
+  <!-- ══ 04 · BEYOND THE FEED ══ -->
+  <section class="sec" id="assets">
+    <div class="sec-head reveal">
+      <span class="sec-num">04 — BEYOND THE FEED</span>
+      <h2>Completing the <em>digital funnel.</em></h2>
+    </div>
+    <div class="sec-body reveal">
+      <div class="ext-grid">
+
+        <article class="ext-card">
+          <div class="ex-media">
+            <img src="../../images/case-studies/ecosystem-newsletter.jpg" alt="Branded email newsletter layout with header band, editorial blocks and call-to-action" loading="lazy">
+          </div>
+          <div class="ex-body">
+            <h3>Email Newsletter</h3>
+            <p>A branded header, editorial content blocks and CTA modules built to drop into Substack or Klaviyo.</p>
+          </div>
+        </article>
+
+        <article class="ext-card">
+          <div class="ex-media">
+            <div class="slot-ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/>
+              </svg>
+              <span class="slot-ph-label">Asset Pending<b>Link-in-Bio hub</b></span>
+            </div>
+          </div>
+          <div class="ex-body">
+            <h3>Link-in-Bio Mobile Hub</h3>
+            <p>A mobile-first portal replacing the default link page — every destination on-brand, every tap intentional.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CLOSING CTA ══ -->
+  <section class="closing-cta">
+    <div class="closing-inner reveal">
+      <div>
+        <h2>Interested in scaling your brand's <em>digital presence?</em></h2>
+        <p>I build the systems that let a brand show up consistently every single day — not just at launch.</p>
+      </div>
+      <div class="closing-actions">
+        <button type="button" class="btn-solid" id="ctaBook">Book a Discovery Call</button>
+      </div>
+    </div>
+    <a class="return-link" href="../../index.html#work">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Selected Work
+    </a>
+  </section>
+
+  <footer class="cs-footer">
+    <span>© 2026 FAVOUR ONASANYA TL — BRAND DESIGNER</span>
+    <div class="cs-footer-links">
+      <a href="../../index.html#work">All Work</a>
+      <a href="mailto:favouronasanya22@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/favour-onasanya-tl-05808222a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- FLOATING BOOK A CALL -->
+<button type="button" class="book-fab" id="bookFab" aria-label="Book a call with Favour Onasanya">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+    <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+  </svg>
+  Book a Call
+</button>
+
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+// ── reading progress ─────────────────────────────────────────
+const progress=document.getElementById('progress');
+function updateProgress(){
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=h>0?(window.scrollY/h*100)+'%':'0%';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});
+window.addEventListener('resize',updateProgress);
+updateProgress();
+
+// ── scroll reveal ────────────────────────────────────────────
+const revealEls=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });
+  },{threshold:.08,rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(el=>io.observe(el));
+}else{
+  revealEls.forEach(el=>el.classList.add('in'));
+}
+
+// ── image fallback ───────────────────────────────────────────
+document.querySelectorAll('.cs-hero-media img, .media-block img, .ac-media img, .vc-media img, .ex-media img').forEach(img=>{
+  img.addEventListener('error',()=>{ img.style.visibility='hidden'; });
+  if(img.complete&&img.naturalWidth===0) img.style.visibility='hidden';
+});
+
+// ── book a call ──────────────────────────────────────────────
+function openCalendly(){
+  if(window.Calendly) Calendly.initPopupWidget({url:'https://calendly.com/favouronasanya22/30min?background_color=000000&text_color=ffffff&primary_color=ffffff'});
+  else window.open('https://calendly.com/favouronasanya22/30min','_blank','noopener');
+}
+document.getElementById('bookFab').addEventListener('click',openCalendly);
+document.getElementById('ctaBook').addEventListener('click',openCalendly);
+</script>
+<script src="../../js/case-study-chrome.js" defer></script>
+</body>
+</html>
