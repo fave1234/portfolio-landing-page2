@@ -148,8 +148,34 @@ both width and height at every breakpoint. If you change one, change the other.
 
 and add `.demo-media video{width:100%;height:100%;object-fit:cover;display:block;}`.
 
+## Multi-Channel Brand Ecosystem — `/work/digital-brand-ecosystem/`
+
+Placeholder design-system visuals. Swap by filename as usual.
+
+### Hero + section media
+
+| Location | File | Ratio | Notes |
+|----------|------|-------|-------|
+| Hero (multi-device) | `ecosystem-hero-devices.jpg` | 16:9 | also the homepage card 04 thumbnail (16:10 card crop keeps the full device cluster) |
+| §01 content pillars | `ecosystem-content-pillars.jpg` | 16:9 | pillar-to-template diagram |
+| §02 banners | `ecosystem-banners.jpg` | 16:9 | responsive banner suite |
+| §02 highlights | `ecosystem-highlights.jpg` | 1:1 | story highlight + icon system |
+| §02 carousel | `ecosystem-carousel.jpg` | 16:9 | five-panel panorama |
+| §02 quote | `ecosystem-quote.jpg` | 1:1 | quote / social-proof template |
+| §03 video covers | `ecosystem-video-cover.jpg`, `-lowerthird.jpg`, `-shorts.jpg` | 9:16 | safe-zone guides drawn in CSS, not baked into the images |
+| §04 newsletter | `ecosystem-newsletter.jpg` | 4:5 | email layout |
+| §04 link-in-bio | **not yet generated** | 4:5 | renders the `.slot-ph` placeholder |
+
+Drop in `ecosystem-bio-hub.jpg` and replace the `<div class="slot-ph">…</div>` inside
+`§04` with `<img src="../../images/case-studies/ecosystem-bio-hub.jpg" alt="…" loading="lazy">`.
+
+**Safe zones:** the dashed guides over the 9:16 videos are `.safe-top` / `.safe-bot`
+elements in CSS, not part of the artwork — so replacement images don't need them
+baked in, and they can be removed by deleting those two spans per card.
+
 ## Homepage card
 
 `index.html` → `.cs-grid`. Card 01 uses `jannas-hero.jpg`, card 02 uses
-`frootify-hero-desktop.jpg` and card 03 uses `justprints-hero-book.jpg`. Swap
-those `<img src>` values if you change any hero.
+`frootify-hero-desktop.jpg`, card 03 uses `justprints-hero-book.jpg` and card 04
+uses `ecosystem-hero-devices.jpg`. Swap those `<img src>` values if you change
+any hero.
