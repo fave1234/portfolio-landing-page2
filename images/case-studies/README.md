@@ -173,6 +173,30 @@ Drop in `ecosystem-bio-hub.jpg` and replace the `<div class="slot-ph">…</div>`
 elements in CSS, not part of the artwork — so replacement images don't need them
 baked in, and they can be removed by deleting those two spans per card.
 
+### §05 Asset catalogue — 10 editable slots
+
+The page ends with a full-bleed asymmetrical gallery, same system as Janna's
+Bowls and Frootify. Every slot ships empty: the `<img>` points at a filename
+that does not exist yet, and the script swaps in the `.slot-ph` placeholder.
+To fill a slot, just save your export at the matching filename.
+
+| # | Slot | Expected file | Class | Span | Ratio |
+|---|------|---------------|-------|------|-------|
+| 01 | Campaign hero | `ecosystem-cat-01.jpg` | `.g-hero` | 12 / 12 | 21:9 |
+| 02 | Instagram feed | `ecosystem-cat-02.jpg` | `.g-wide` | 7 / 12 | 16:10 |
+| 03 | Profile & banner set | `ecosystem-cat-03.jpg` | `.g-tall` | 5 / 12 | 16:10 |
+| 04 | Carousel series | `ecosystem-cat-04.jpg` | `.g-third` | 4 / 12 | 4:5 |
+| 05 | Story frames | `ecosystem-cat-05.jpg` | `.g-third` | 4 / 12 | 4:5 |
+| 06 | Quote cards | `ecosystem-cat-06.jpg` | `.g-third` | 4 / 12 | 4:5 |
+| 07 | Video cover suite | `ecosystem-cat-07.jpg` | `.g-full` | 12 / 12 | 21:9 |
+| 08 | Newsletter layout | `ecosystem-cat-08.jpg` | `.g-half` | 6 / 12 | 4:3 |
+| 09 | Link-in-bio hub | `ecosystem-cat-09.jpg` | `.g-half` | 6 / 12 | 4:3 |
+| 10 | Ecosystem overview | `ecosystem-cat-10.jpg` | `.g-full` | 12 / 12 | 21:9 |
+
+Drop a file in with the right name and the placeholder disappears on reload —
+no markup edit needed. To add more slots, copy a `<figure class="g-item …">`
+block and update the number, caption and filename.
+
 ## Homepage card
 
 `index.html` → `.cs-grid`. Card 01 uses `jannas-hero.jpg`, card 02 uses
