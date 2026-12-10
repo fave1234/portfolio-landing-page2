@@ -91,42 +91,54 @@ open in a new tab. To point them elsewhere, update the `href` on
 
 ## JustPrints AI Workflow — `/work/justprints-ai-workflow/`
 
-This page uses a **4-asset gallery** plus bespoke media for the pipeline
-sections. All nine current files are generated stand-ins, so swap them the same
-way: keep the filename and nothing else needs to change.
+All current files are generated placeholders — swap them the same way as the
+other case studies (keep the filename, nothing else changes).
 
-### Asset gallery — 4 slots
+### Before / after pairs — the drag component
 
-| # | Slot | Current file | Class | Desktop span | Ratio |
-|---|------|--------------|-------|--------------|-------|
-| 01 | Hardcover spread | `justprints-asset-spread.jpg` | `.a-wide` | 12 / 12 | 16:9 |
-| 02 | Foil stamping macro | `justprints-asset-foil.jpg` | `.a-square` | 6 / 12 | 1:1 |
-| 03 | Book stack | **not yet generated** | `.a-square` | 6 / 12 | 1:1 |
-| 04 | Campaign banner | **not yet generated** | `.a-wide` | 12 / 12 | 16:9 |
+The page has **four** `.compare` frames. The component clips the `after` layer
+with `clip-path` against a `--pos` custom property, so **both images in a pair
+must share the same aspect ratio and the subject must sit in roughly the same
+place**, or the wipe will look broken.
 
-Slots 03 and 04 currently render the `.slot-ph` placeholder block. To fill them,
-drop in `justprints-asset-stack.jpg` and `justprints-asset-banner.jpg`, then
-replace each `<div class="slot-ph">…</div>` with:
+| # | Pair | Before | After |
+|---|------|--------|-------|
+| 1 | Book cover | `justprints-compare-before.jpg` | `justprints-compare-after.jpg` |
+| 2 | Source → mockup | `justprints-source-before.jpg` | `justprints-source-after.jpg` |
+| 3 | Bottle | `justprints-ba-bottle-before.jpg` | `justprints-ba-bottle-after.jpg` |
+| 4 | Tote bag | `justprints-ba-bag-before.jpg` | `justprints-ba-bag-after.jpg` |
 
-```html
-<img src="../../images/case-studies/justprints-asset-stack.jpg" alt="…" loading="lazy">
-```
+All eight are 16:9. Any frame is added by copying a `<figure class="compare-fig">`
+block — the script picks up every `[data-compare]` element automatically.
 
-### Bespoke media (outside the gallery)
+> `justprints-ba-outfit-before.jpg` / `-after.jpg` are unused. The pair was
+> dropped because the "before" is a side-by-side flat-lay while the "after" is
+> stacked, so the two do not line up under a wipe. Re-generate both at the same
+> framing if you want the outfit pair included.
 
-| Location | Current file | Ratio | Notes |
-|----------|--------------|-------|-------|
-| Hero (`header.cs-hero`) | `justprints-hero-book.jpg` | 16:9 | also the homepage card 03 thumbnail |
-| Workflow demo (`#demo`) | `justprints-workflow-demo.jpg` | 16:9 | replace with a real Cap `.webm`/`.gif` when recorded — see note below |
-| Step 01 card | `justprints-step-01-geometry.jpg` | 4:3 | |
-| Step 02 card | `justprints-step-02-inpaint.jpg` | 4:3 | |
-| Step 03 card | `justprints-step-03-grade.jpg` | 4:3 | |
-| Comparison — before | `justprints-compare-before.jpg` | 16:9 | left layer |
-| Comparison — after | `justprints-compare-after.jpg` | 16:9 | right layer, clipped by `--pos` |
+### Asset gallery — 3 tiles
 
-**Workflow demo video:** the spec calls for a looping muted Cap screencast. The
-current slot is a still image with a "Screen Recording · Cap" chrome pill. To
-upgrade to video, replace the `<img>` inside `.demo-media` with:
+| # | Slot | File | Class | Span | Ratio |
+|---|------|------|-------|------|-------|
+| 01 | AI editing canvas | `justprints-ai-edit.jpg` | `.a-wide` | 12 / 12 | 16:9 |
+| 02 | Outfit regrade | `justprints-ba-outfit-after.jpg` | `.a-square` | 6 / 12 | 1:1 |
+| 03 | Editorial spread | `justprints-asset-spread.jpg` | `.a-square` | 6 / 12 | 1:1 |
+
+### Bespoke media
+
+| Location | File | Ratio | Notes |
+|----------|------|-------|-------|
+| Hero frame | `justprints-hero-book.jpg` | 16:9 | also the homepage card 03 thumbnail |
+| Demo frame (below hero) | `justprints-workflow-demo.jpg` | 16:9 | replace with a Cap `.webm` when recorded |
+| Step 01 card | `justprints-step-01-geometry.jpg` | 4:3 | artwork / design stage |
+| Step 02 card | `justprints-step-02-inpaint.jpg` | 4:3 | reference mockup stage |
+| Step 03 card | `justprints-step-03-grade.jpg` | 4:3 | design swapped onto the mockup |
+
+**Hero and demo frames** are stacked directly on top of one another and share
+`max-width`, `aspect-ratio:16/9` and `border-radius:16px`, so they stay equal in
+both width and height at every breakpoint. If you change one, change the other.
+
+**Demo video:** replace the `<img>` inside `.demo-media` with:
 
 ```html
 <video autoplay loop muted playsinline poster="../../images/case-studies/justprints-workflow-demo.jpg">
@@ -135,10 +147,6 @@ upgrade to video, replace the `<img>` inside `.demo-media` with:
 ```
 
 and add `.demo-media video{width:100%;height:100%;object-fit:cover;display:block;}`.
-
-**Before/after slider:** images must be the **same dimensions** so the two layers
-line up. The `.compare` element is driven by a `--pos` custom property; crop or
-re-export both at 16:9.
 
 ## Homepage card
 
